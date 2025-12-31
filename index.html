@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Chitti Thalli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;700&family=Marcellus&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ivory: #F5F5F0;
+            --rose: #C5979D;
+            --sage: #A3B18A;
+            --midnight: #1A1A2E;
+            --gold: #D4AF37;
+            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--midnight);
+            color: var(--ivory);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Cinematic Opening */
+        .cinematic-opening {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1000;
+            background: var(--midnight);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeOut 1s 2.5s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; pointer-events: none; }
+        }
+        
+        .opening-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 2s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes textReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .flowing-gradient {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(197, 151, 157, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(163, 177, 138, 0.08) 0%, transparent 70%);
+            animation: gradientFlow 40s ease-in-out infinite alternate;
+            filter: blur(40px);
+        }
+        
+        @keyframes gradientFlow {
+            0% { transform: translate(-10%, -10%) rotate(0deg); }
+            100% { transform: translate(10%, 10%) rotate(180deg); }
+        }
+        
+        .subtle-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20% 30%, rgba(212, 175, 55, 0.3) 1px, transparent 0),
+                radial-gradient(1px 1px at 40% 70%, rgba(197, 151, 157, 0.3) 1px, transparent 0),
+                radial-gradient(1px 1px at 60% 20%, rgba(163, 177, 138, 0.3) 1px, transparent 0),
+                radial-gradient(1px 1px at 80% 50%, rgba(212, 175, 55, 0.3) 1px, transparent 0),
+                radial-gradient(1px 1px at 30% 60%, rgba(197, 151, 157, 0.3) 1px, transparent 0);
+            background-size: 500px 500px;
+            animation: particlesFloat 80s linear infinite;
+        }
+        
+        @keyframes particlesFloat {
+            to { background-position: 500px 500px; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .name-reveal {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .name-reveal span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: letterReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes letterReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .name-reveal::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: lineExpand 1.5s 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes lineExpand {
+            to { width: 100%; }
+        }
+        
+        .hero-subtitle {
+            font-family: 'Marcellus', serif;
+            font-size: 1.8rem;
+            color: var(--sage);
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 1.5s forwards;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 1.5rem;
+            color: var(--gold);
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 4rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--rose);
+        }
+        
+        /* Memories Grid */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .memory-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 2px;
+            padding: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .memory-card:hover::before {
+            opacity: 1;
+        }
+        
+        .memory-icon {
+            font-size: 2.5rem;
+            color: var(--rose);
+            margin-bottom: 1.5rem;
+        }
+        
+        .memory-title {
+            font-family: 'Marcellus', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        
+        /* Love Letter */
+        .letter-container {
+            position: relative;
+            padding: 4rem;
+            background: linear-gradient(135deg, rgba(245, 245, 240, 0.02), rgba(245, 245, 240, 0.01));
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(197, 151, 157, 0.1);
+            pointer-events: none;
+        }
+        
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .letter-content p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-align: right;
+            margin-top: 4rem;
+            position: relative;
+        }
+        
+        .signature::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -100px;
+            width: 80px;
+            height: 1px;
+            background: var(--rose);
+        }
+        
+        /* Future Vision */
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .future-item {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .future-symbol {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .future-item:hover .future-symbol {
+            transform: rotateY(180deg);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        /* Year Transition */
+        .year-transition {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .year-numbers {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        
+        .year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            color: rgba(245, 245, 240, 0.1);
+            position: relative;
+        }
+        
+        .year.active {
+            color: var(--gold);
+            animation: yearGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes yearGlow {
+            from { text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+            to { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8); }
+        }
+        
+        .transition-arrow {
+            font-size: 3rem;
+            color: var(--rose);
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes arrowPulse {
+            0%, 100% { opacity: 0.3; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(10px); }
+        }
+        
+        /* Final Message */
+        .final-message {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .final-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--ivory);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            line-height: 1.4;
+        }
+        
+        .final-name {
+            color: var(--gold);
+            font-size: 4rem;
+            display: block;
+            margin-top: 1rem;
+        }
+        
+        /* Navigation */
+        .page-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(245, 245, 240, 0.2);
+            border-radius: 50%;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-dot.active {
+            background: var(--gold);
+            transform: scale(1.5);
+        }
+        
+        .nav-dot:hover::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(26, 26, 46, 0.9);
+            color: var(--gold);
+            padding: 0.5rem 1rem;
+            border-radius: 2px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--sage);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: hintFloat 2s ease-in-out infinite;
+        }
+        
+        @keyframes hintFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .name-reveal {
+                font-size: 4rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .year {
+                font-size: 5rem;
+            }
+            
+            .final-text {
+                font-size: 2rem;
+            }
+            
+            .final-name {
+                font-size: 2.5rem;
+            }
+            
+            .letter-container {
+                padding: 2rem;
+            }
+            
+            .page-nav {
+                right: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .name-reveal {
+                font-size: 3rem;
+            }
+            
+            .memories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .year-numbers {
+                gap: 2rem;
+            }
+            
+            .year {
+                font-size: 3.5rem;
+            }
+        }
+        
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s, width 0.2s, height 0.2s;
+        }
+        
+        .cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cinematic Opening -->
+    <div class="cinematic-opening">
+        <div class="opening-text">Miss Pujithaaaa</div>
+    </div>
+    
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="flowing-gradient"></div>
+        <div class="subtle-particles"></div>
+    </div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+    
+    <!-- Navigation -->
+    <div class="page-nav">
+        <div class="nav-dot active" data-title="For You" onclick="scrollToSection('hero')"></div>
+        <div class="nav-dot" data-title="Moments" onclick="scrollToSection('memories')"></div>
+        <div class="nav-dot" data-title="Letter" onclick="scrollToSection('letter')"></div>
+        <div class="nav-dot" data-title="Next Year" onclick="scrollToSection('transition')"></div>
+        <div class="nav-dot" data-title="Always" onclick="scrollToSection('final')"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero visible" id="hero">
+        <div class="hero-content">
+            <h1 class="name-reveal" id="nameReveal">Chitti Thalli</h1>
+            <p class="hero-subtitle">
+                As this year finds its close and another begins, I wanted to create something that might capture even a fraction of what you mean to me.
+            </p>
+        </div>
+        <div class="scroll-hint">Scroll</div>
+    </section>
+    
+    <!-- Memories -->
+    <section class="memories" id="memories">
+        <div class="section-container">
+            <h2 class="section-title">Things I Remember</h2>
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3 class="memory-title">How You Light Up People around You</h3>
+                    <p>Melo the best quality ento telsa maa... Mer eda unte ada smile untadii.. adi only na dagara na lekapote emo nak telvad kanie, Hope leni dagara kuda hope ostadi me valla.</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3 class="memory-title">Your Quiet Strength</h3>
+                    <p>Me Strength ento me kanna baga nak eh telsu Maa. enta kastam situation ochina kuda Mer face chastaru, Kopam n badha lo me legs shake avtha untai nen chusa but adi me weakness kadhu...</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3 class="memory-title">Late Conversations</h3>
+                    <p>Metho Avar unnar oh late nights nak telvad kanie mostly nne aite unna maa,specifically mer na kosam chala sarla unnaru, Na kosam mer badha paddaru lechi undi, Mek sleep enta precious oh nak telsu, but na kosam chala sep unnaru.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Love Letter -->
+    <section class="letter" id="letter">
+        <div class="section-container">
+            <h2 class="section-title">For You</h2>
+            <div class="letter-container">
+                <div class="letter-content">
+                    <p>I don't have the right words, but I'll try anyway.</p>
+                    
+                    <p>This past year, watching you navigate life with such intention and care, has been a quiet lesson in what it means to be fully present in one's own story. There's an authenticity to you that's rare you don't perform happiness or sadness; you simply feel it, honestly.</p>
+                    
+                    <p>I've been thinking about time recently. How it stretches and contracts in strange ways. Some days with you felt like entire seasons, rich and full. Others passed in a beautiful blur. All of them mattered.</p>
+                    
+                    <p>As we move into whatever comes next, I want you to know this: my admiration for who you are has only deepened. Not because of any particular achievement or moment, but because of the consistent, gentle person you choose to be every day.</p>
+                    
+                    <p>I don't know what the next year holds. But I know I'm grateful to witness your journey, to see the person you're becoming, and to share in whatever moments we're given.</p>
+
+                    <p>Paina English lo edo edo pettina,Kanie nen chapale anukunnadi enti ante, etla yenni years ochina, E year lo yenni aina, m aina, nen metho unta, m ochina kalse face cheddam</p>
+
+                    <p>Finally Happy Happy Happy New Year Chittti Thalliiiiii 🎆ִֶָ. ..𓂃 ࣪ ִֶָ🦋་༘࿐</p>
+                    
+                    <div class="signature">Always</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Year Transition -->
+    <section class="year-transition" id="transition">
+        <div class="section-container">
+            <div class="year-numbers">
+                <div class="year">2025</div>
+                <div class="transition-arrow">→</div>
+                <div class="year active">2026</div>
+            </div>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem; color: var(--sage);">
+                Not an ending, but a continuation. The same beautiful story, turning to a new chapter.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Future -->
+    <section class="future" id="future">
+        <div class="section-container">
+            <h2 class="section-title">Looking Ahead</h2>
+            <div class="future-grid">
+                <div class="future-item">
+                    <div class="future-symbol">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Growth</h3>
+                    <p>Mer nammar Kanie poina yr anukunna ede time, Ma chitti Thalli ki e time varaku On boarding ravale ani, kanie m parle... Feb eh ga agudammm.</p>
+                </div>
+                
+                <div class="future-item">
+                    <div class="future-symbol">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Discovery</h3>
+                    <p>Mer life lo anni chasillu kanie Manchi frnds ni discover chayale maaa... E year me vibe match aiye vallu mek dorkutaru</p>
+                </div>
+                
+                <div class="future-item">
+                    <div class="future-symbol">
+                        <i class="fas fa-anchor"></i>
+                    </div>
+                    <h3>Peace</h3>
+                    <p>Moments of stillness and contentment, wherever you find them.</p>
+                </div>
+                
+                <div class="future-item">
+                    <div class="future-symbol">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Continuity</h3>
+                    <p>The beautiful, ongoing story of who you are, unfolding day by day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final Message -->
+    <section class="final-message" id="final">
+        <div class="section-container">
+            <div class="final-text">
+                Mostly, I hope this year brings you exactly what you need.
+                <span class="final-name">Chitti Thalli</span>
+            </div>
+            <p style="color: var(--sage); font-size: 1.2rem; max-width: 600px;">
+                This was made for you, with care. Every animation, every word, every color choice.
+                Because you deserve beautiful things... Simple ga chapale ante me meda unna prema tho chasinaaaa.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-deep-ambient-version-for-a-film-trailer-1163.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+        });
+        
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(0.8)';
+        });
+        
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+        });
+        
+        // Name letter animation - FIXED TO SHOW "Chitti Thalli"
+        const nameElement = document.getElementById('nameReveal');
+        const name = 'Chitti Thalli'; // CHANGED FROM "Pujitha" to "Chitti Thalli"
+        
+        // Clear existing content
+        nameElement.innerHTML = '';
+        
+        // Create animated letters
+        for (let i = 0; i < name.length; i++) {
+            const span = document.createElement('span');
+            // Handle space character differently
+            if (name[i] === ' ') {
+                span.innerHTML = '&nbsp;'; // Non-breaking space
+            } else {
+                span.textContent = name[i];
+            }
+            span.style.animationDelay = `${i * 0.1}s`;
+            nameElement.appendChild(span);
+        }
+        
+        // Floating elements
+        const floatingContainer = document.getElementById('floatingElements');
+        const symbols = ['❦', '✽', '✧', '✦', '❁', '✿', '❀', '✼', '✾'];
+        
+        for (let i = 0; i < 15; i++) {
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.animationDelay = `${Math.random() * 20}s`;
+            element.style.animationDuration = `${15 + Math.random() * 20}s`;
+            element.style.opacity = `${0.05 + Math.random() * 0.1}`;
+            element.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+            floatingContainer.appendChild(element);
+        }
+        
+        // Scroll animations
+        const sections = document.querySelectorAll('section');
+        
+        function checkVisibility() {
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight * 0.8;
+                
+                if (isVisible) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+        
+        // Navigation
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Update active nav dot
+        function updateNavDots() {
+            const navDots = document.querySelectorAll('.nav-dot');
+            const scrollPosition = window.scrollY + 100;
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSection = section.id;
+                }
+            });
+            
+            navDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.onclick.toString().includes(currentSection)) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+        
+        // Interactive hover effects
+        const interactiveElements = document.querySelectorAll('.memory-card, .future-item, .letter-container');
+        
+        interactiveElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.style.width = '40px';
+                cursor.style.height = '40px';
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                cursor.style.width = '20px';
+                cursor.style.height = '20px';
+            });
+        });
+        
+        // Background music
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.2;
+        
+        // Start music on interaction
+        function startMusic() {
+            bgMusic.play().catch(e => console.log("Audio will start on interaction"));
+            document.removeEventListener('click', startMusic);
+            document.removeEventListener('scroll', startMusic);
+        }
+        
+        document.addEventListener('click', startMusic);
+        document.addEventListener('scroll', startMusic);
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            checkVisibility();
+            window.addEventListener('scroll', () => {
+                checkVisibility();
+                updateNavDots();
+            });
+            
+            // Auto-start music with delay
+            setTimeout(() => {
+                bgMusic.play().catch(() => {
+                    console.log("Waiting for user interaction to play music");
+                });
+            }, 3000);
+            
+            // Year transition animation
+            const years = document.querySelectorAll('.year');
+            let currentYear = 0;
+            
+            setInterval(() => {
+                years.forEach(year => year.classList.remove('active'));
+                years[currentYear].classList.add('active');
+                currentYear = (currentYear + 1) % years.length;
+            }, 2000);
+            
+            // Parallax effect on scroll
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const particles = document.querySelector('.subtle-particles');
+                particles.style.transform = `translateY(${scrolled * 0.2}px)`;
+            });
+            
+            // Text reveal on scroll
+            const revealElements = document.querySelectorAll('.memory-card, .future-item, .letter-content p');
+            
+            revealElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+        
+        // Mouse trail effect
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.7) {
+                const trail = document.createElement('div');
+                trail.className = 'floating-element';
+                trail.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                trail.style.position = 'fixed';
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+                trail.style.fontSize = '0.8rem';
+                trail.style.opacity = '0.3';
+                trail.style.animation = 'float 8s linear forwards';
+                trail.style.pointerEvents = 'none';
+                trail.style.zIndex = '9998';
+                
+                document.body.appendChild(trail);
+                
+                setTimeout(() => {
+                    trail.remove();
+                }, 8000);
+            }
+        });
+    </script>
+</body>
+</html>
